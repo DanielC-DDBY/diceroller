@@ -28,6 +28,8 @@ class Roll:
         
         while index < len(self.inputs): #add additional modifiers, roll additional dice if necessary
             v = self.inputs[index]
+
+            #If keep highest is true, only add highest d20 roll of group to result
             if self.kh == True and isinstance(v, Dice) and v.size == 20:
                 rolls = [v.roll() for _ in range(v.group_size)]
                 self.result.extend(rolls)            # keep every roll for display - only the highest counts
@@ -35,6 +37,7 @@ class Roll:
                 index += v.group_size                
                 continue
 
+            #Else, either roll the dice or add the modifier to self.result
             if isinstance(v, Dice):
                 r = v.roll()
                 self.result.append(r)
@@ -54,7 +57,7 @@ class Roll:
 
             term = self.inputs[index]
 
-            #input is dice = add string to out that looks like: + 3d6 (1, 5, 4)
+            #If the input is dice or dice group = add string to out that looks like: + 3d6 (1, 5, 4)
             if isinstance(term, Dice): 
                 if not out:
                     sign = "" 
@@ -70,7 +73,7 @@ class Roll:
 
                 index += term.group_size
 
-            #else: add modifier
+            #else: simply add modifier to out
             else:
                 term = int(term)
                 out += f" {'-' if term < 0 else '+'} {abs(term)}"

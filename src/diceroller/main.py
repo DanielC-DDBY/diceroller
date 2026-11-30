@@ -11,6 +11,10 @@ from .roll import Dice, Roll
 DATA_PATH = Path(__file__).resolve().parent / "saved_ids.json"
 print(DATA_PATH)
 
+#
+# FUNCTIONS
+#
+
 def load_all():
     if not DATA_PATH.exists():
         return {}
@@ -82,7 +86,9 @@ def list_rolls(args):
 
 #rolls a roll
 #Arguments:
-
+#   roll: the roll string
+#   id: provided instead of the roll - a valid id
+#   -kh: whether to keep only the highest of d20 groups
 def roll(args):
     
     roll_string = ""
@@ -113,6 +119,8 @@ def roll(args):
     if not VALID.fullmatch(roll_string):
         print(f"Invalid dice expression: {roll_string}")
         return
+
+    #Splits the entire dice string into groups by the TERM regex expression
     for m in TERM.finditer(roll_string):
         sign, count, size, flat = m.groups()
         sign = -1 if sign == "-" else 1
@@ -128,7 +136,8 @@ def roll(args):
     rl = Roll(inputs, args.keephighest)
     rl.roll()
     print(f"{rl.form_output()}")
-    
+
+#Calls roll() multiple times.
 def repeat_roll(args):
     if (args.roll is None) == (args.id is None):
         print("Provide either a name OR an -id")
@@ -140,7 +149,7 @@ def repeat_roll(args):
 
 
 
-#builds the parser
+#builds the argument parser and defines the commands
 def build_parser():
     parser = argparse.ArgumentParser(prog="dr")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -198,12 +207,12 @@ def repl(parser):
             continue
 
         if hasattr(args, "func"):
-            # try:
+            try:
                 args.func(args)
-            # except SystemExit:
-            #     pass
-            # except Exception as e:
-            #     print(f"Error: {e}")
+            except SystemExit:
+                 pass
+            except Exception as e:
+                 print(f"Error: {e}")
 
 def main():
     parser = build_parser()
