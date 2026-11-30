@@ -131,7 +131,7 @@ def roll(args):
                 d = Dice(size, sign, da)
                 inputs.append(d)
         else:
-            inputs.append(int(flat * sign))
+            inputs.append(int(flat) * sign)
 
     rl = Roll(inputs, args.keephighest)
     rl.roll()
@@ -210,9 +210,9 @@ def repl(parser):
             try:
                 args.func(args)
             except SystemExit:
-                 pass
+                pass
             except Exception as e:
-                 print(f"Error: {e}")
+                print(f"Error: {e}")
 
 def main():
     parser = build_parser()
