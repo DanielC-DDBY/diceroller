@@ -145,16 +145,16 @@ def build_parser():
     parser = argparse.ArgumentParser(prog="dr")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    save_par = subparsers.add_parser("save", aliases=["s"], help="")
+    save_par = subparsers.add_parser("save", aliases=["s"], help="Save a dice expression")
     save_par.add_argument("roll", type=str)
     save_par.set_defaults(func=save)
 
-    delete_par = subparsers.add_parser("delete", aliases=["clear", "d"], help="")
+    delete_par = subparsers.add_parser("delete", aliases=["clear", "d"], help="Delete a dice expression by id")
     delete_par.add_argument("id", nargs="?", type=int)
     delete_par.add_argument("-a", "--all", action="store_true", help="")
     delete_par.set_defaults(func=delete)
 
-    list_par = subparsers.add_parser("list", aliases=["ls"], help="")
+    list_par = subparsers.add_parser("list", aliases=["ls"], help="List a dice expression, or all with -a")
     list_par.add_argument("id", nargs="?", type=int)
     list_par.add_argument("-a", "--all", action="store_true", help="")
     list_par.set_defaults(func=list_rolls)
