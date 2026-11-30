@@ -4,31 +4,34 @@ import math;
 
 class Dice:
     def __init__(self, size: int, sign: int = 1, group_size: int = 1):
-        self.size = size #size of the dice
+        self.size = int(size) #size of the dice
         self.sign = sign #whether the dice is positive or a negative modifier to a roll
         self.group_size = group_size #the size of the group that the dice is in. E.g 5d8, group_size = 5
 
     def roll(self):
-        return random.randint(1, self.size)
+        num = random.randint(1, self.size)
+        return num
 
 class Roll:
-    def __init__(self, inputs=[]):
-        self.inputs = inputs #inputs, e.g dice and flat modifiers
+    def __init__(self, inputs=None):
+        self.inputs = inputs if inputs is not None else [] #inputs, e.g dice and flat modifiers
         self.result = [] #result of the last roll
         self.sum = 0 #sum of the last roll
         self.out = "" #string to return to console
 
     def roll(self):
         self.result = []
+        total = 0
         
         for v in self.inputs: #add additional modifiers, roll additional dice if necessary
-            if v.isinstance(Dice):
-                self.result.append(v.roll)
+            if isinstance(v, Dice):
+                r = v.roll()
+                self.result.append(r)
+                total += v.sign * r
             else:
-                self.result.append(v)
-
-        self.result = []
-        self.sum = sum(self.result)
+                self.result.append(int(v))
+                total += int(v)
+        self.sum = total
         return self.sum
 
     def form_output(self):
@@ -56,11 +59,13 @@ class Roll:
 
             #else: add modifier
             else:
+                term = int(term)
                 out += f" {'-' if term < 0 else '+'} {abs(term)}"
                 index += 1
         out += f" = {self.sum}"
 
         self.out = out.strip()
+        return self.out
 
             
 
