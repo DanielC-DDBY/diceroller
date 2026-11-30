@@ -13,8 +13,9 @@ class Dice:
         return num
 
 class Roll:
-    def __init__(self, inputs=None):
+    def __init__(self, inputs=None, keephighest=False):
         self.inputs = inputs if inputs is not None else [] #inputs, e.g dice and flat modifiers
+        self.kh = keephighest
         self.result = [] #result of the last roll
         self.sum = 0 #sum of the last roll
         self.out = "" #string to return to console
@@ -22,8 +23,18 @@ class Roll:
     def roll(self):
         self.result = []
         total = 0
+
+        index = 0
         
-        for v in self.inputs: #add additional modifiers, roll additional dice if necessary
+        while index < len(self.inputs): #add additional modifiers, roll additional dice if necessary
+            v = self.inputs[index]
+            if self.kh == True and isinstance(v, Dice) and v.size == 20:
+                rolls = [v.roll() for _ in range(v.group_size)]
+                self.result.extend(rolls)            # keep every roll for display - only the highest counts
+                total += v.sign * max(rolls)       
+                index += v.group_size                
+                continue
+
             if isinstance(v, Dice):
                 r = v.roll()
                 self.result.append(r)
@@ -31,6 +42,8 @@ class Roll:
             else:
                 self.result.append(int(v))
                 total += int(v)
+
+            index += 1
         self.sum = total
         return self.sum
 
@@ -49,9 +62,9 @@ class Roll:
                     sign = "-" if term.sign == -1 else "+"
 
                 out += f" {sign} {term.group_size}d{term.size} ("
-                for temp in range(term.group_size):
-                    out += f"{self.result[index + temp]}"
-                    if temp < term.group_size - 1:
+                for grp in range(term.group_size):
+                    out += f"{self.result[index + grp]}"
+                    if grp < term.group_size - 1:
                         out += ", "
                 out += ")"
 

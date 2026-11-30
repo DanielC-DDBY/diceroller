@@ -125,7 +125,7 @@ def roll(args):
         else:
             inputs.append(int(flat * sign))
 
-    rl = Roll(inputs)
+    rl = Roll(inputs, args.keephighest)
     rl.roll()
     print(f"{rl.form_output()}")
     
@@ -162,11 +162,13 @@ def build_parser():
     roll_par = subparsers.add_parser("roll", aliases=["r"], help="Roll a dice expression")
     roll_par.add_argument("roll", nargs="?", type=str, help="Dice expression (e.g. 2d6 + 3 + 1d4)")
     roll_par.add_argument("-i", "--id", type=int, help="ID of a saved roll")
+    roll_par.add_argument("-kh", "--keephighest", action="store_true", help="Whether to keep the highest d20 roll")
     roll_par.set_defaults(func=roll)
 
     repeat_par = subparsers.add_parser("repeat", aliases=["rr"], help="Roll multiple iterations of an expression")
     repeat_par.add_argument("roll", nargs="?", type=str, help="Dice expression (e.g. 2d6 + 3 + 1d4)")
     repeat_par.add_argument("-i", "--id", type=int, help="ID of a saved roll")
+    repeat_par.add_argument("-kh", "--keephighest", action="store_true", help="Whether to keep the highest d20 roll")
     repeat_par.add_argument("-n", "--times", default=1,type=int, help="Number of repetitions")
     repeat_par.set_defaults(func=repeat_roll)
 
